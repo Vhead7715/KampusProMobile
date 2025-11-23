@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ms">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Kehadiran Pelajar</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body>
+  <div class="container">
+   <div class="card" id="loginPanel">
+    <div class="header">
+     <h1 id="systemTitle">Sistem Kehadiran Pelajar</h1>
+     <p id="welcomeMessage">Selamat datang ke sistem kehadiran</p>
+    </div>
+    <div class="tabs"><button class="tab active" onclick="switchLoginTab('student')">Log Masuk Pelajar</button> <button class="tab" onclick="switchLoginTab('admin')">Panel Admin</button>
+    </div>
+    <div id="studentLogin">
+     <form id="studentLoginForm" onsubmit="handleStudentLogin(event)">
+      <div class="form-group"><label for="studentName">Nama Pelajar</label> <input type="text" id="studentName" placeholder="Masukkan nama anda" required>
+      </div>
+      <div class="form-group"><label for="studentId">ID Pelajar</label> <input type="text" id="studentId" placeholder="Contoh: STU001" required>
+      </div>
+      <div class="form-group"><label for="studentClass">Nama Kelas</label> <input type="text" id="studentClass" placeholder="Masukkan nama kelas" required>
+      </div>
+      <div class="form-group"><label for="studentLecturer">Nama Pensyarah</label> <input type="text" id="studentLecturer" placeholder="Masukkan nama pensyarah" required>
+      </div>
+      <div class="form-group">
+        <label>Gambar Bukti Kehadiran</label>
+        <button type="button" id="capturePhotoBtn" class="btn btn-secondary">Ambil Gambar</button>
+        <img id="photoPreview" class="photo-preview hidden" alt="Preview Gambar" style="max-width: 200px; margin-top: 10px; display: block;">
+      </div><button type="submit" class="btn btn-primary" id="loginBtn"> Log Masuk &amp; Rekod Kehadiran </button>
+     </form>
+    </div>
+    <div id="adminLogin" class="hidden">
+     <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+      <div class="form-group"><label for="adminPassword">Kata Laluan Admin</label> <input type="password" id="adminPassword" placeholder="Masukkan kata laluan" required>
+      </div><button type="submit" class="btn btn-primary">Akses Panel Admin</button>
+     </form>
+     <p style="text-align: center; color: #64748b; font-size: 14px; margin-top: 12px;">
+    </div>
+   </div>
+   <div class="card hidden" id="studentDashboard">
+    <div class="header">
+     <h1>Dashboard Pelajar</h1>
+     <p id="studentWelcome"></p>
+    </div>
+    <div class="stats-grid">
+     <div class="stat-card">
+      <h3>Status Hari Ini</h3>
+      <p class="stat-value" id="todayStatus">✓</p>
+     </div>
+     <div class="stat-card">
+      <h3>Masa Log Masuk</h3>
+      <p class="stat-value" id="loginTime" style="font-size: 20px;"></p>
+     </div>
+    </div>
+    <div id="studentAttendanceList"></div><button class="btn btn-secondary" onclick="logout()">Log Keluar</button>
+   </div>
+   <div class="card hidden" id="adminDashboard">
+    <div class="header">
+     <h1>Panel Admin</h1>
+     <p>Paparan keseluruhan rekod kehadiran</p>
+    </div>
+    <div class="stats-grid" id="adminStats"></div><button class="btn btn-success" onclick="downloadCSV()"> 📥 Muat Turun Data CSV </button>
+    <div class="table-container">
+     <table id="adminTable">
+      <thead>
+       <tr>
+        <th>ID Pelajar</th>
+        <th>Nama</th>
+        <th>Jumlah Kehadiran</th>
+        <th>Peratus Kehadiran</th>
+       </tr>
+      </thead>
+      <tbody id="adminTableBody"></tbody>
+     </table>
+    </div><button class="btn btn-secondary" onclick="logout()" style="margin-top: 24px;">Log Keluar</button>
+   </div>
+  </div>
+  <script src="script.js"></script>
+ </body>
+</html>
